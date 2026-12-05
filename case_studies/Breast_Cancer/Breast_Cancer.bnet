@@ -1,0 +1,82 @@
+BCL2T, BCL2T
+BIMT, BIMT
+ER, ER
+IGF1RT, IGF1RT
+PBX1, PBX1
+PDK1, PDK1
+PIM, PIM
+PTEN, PTEN
+SGK1T, SGK1T
+Alpelisib, Alpelisib
+Fulvestrant, Fulvestrant
+Neratinib, Neratinib
+Palbociclib, Palbociclib
+Everolimus, Everolimus
+Trametinib, Trametinib
+Ipatasertib, Ipatasertib
+PIM1, PIM1
+
+IGF1R, IGF1RT | (HER2 & FOXO3)
+IGF1R2, (IGF1RT | (HER2 & FOXO3)) & !S6K
+HER3T, HER3T
+HER3, FOXO3 | HER3T
+HER32, FOXO3
+mTORC2, mTORC2 & !Everolimus
+SGK1, SGK1T & PDK1 & mTORC2
+HER2, HER2 & !Neratinib
+HER2HER3, HER2 & (HER3 | HER32) & !Neratinib
+HER2HER32, HER2 & ((HER3 & !MAPK2) | HER32) & !Neratinib
+RAS, IGF1R | IGF1R2 | HER2HER3 | HER2HER32
+RAS2, HER2HER3 | HER2HER32
+RAS3, HER2HER32
+MAPK, (RAS | RAS2 | RAS3) & (PIP3 | PIP32) & (!Trametinib | RAS3)
+MAPK2, (RAS2 | RAS3) & PIP3 & (!Trametinib | RAS3)
+PI3K, (IGF1R | IGF1R2 | HER2HER3 | HER2HER32 | RAS | RAS2 | RAS3) & (!Alpelisib | HER2HER32)
+PI3K2, HER2HER32 & !Alpelisib
+PIP3, (PI3K | PI3K2) & !PTEN
+PIP32, PI3K2 & !PTEN
+PDK1pm, PIP3 | PIP32
+mTORC2pm, (PIP3 | PIP32) & !Everolimus
+AKT, (PIP3 | PIP32) & (PDK1pm | mTORC2pm) & (!Ipatasertib | PIP32)
+p21p27T, FOXO3 | !(MYC2 | MYC)
+p21p27, (!AKT & !PIM) | p21p27T
+cycECDK2T, E2F | E2F2 | E2F3
+cycECDK2, !p21p27 & cycECDK2T
+KMT2D, !AKT
+TSC, !AKT & !SGK1 & !MAPK2
+PRAS40, !AKT & !PIM
+mTORC1, (!TSC | !PRAS40) & !Everolimus
+FOXO3, (!AKT & !SGK1 & !PIM) & !FOXO3Ub
+FOXO3Ub, MAPK2
+BIM, (FOXO3 & !MAPK2) | BIMT
+BAD, !AKT & !PIM1 & !(MAPK | MAPK2)
+MCL1, translation
+EIF4F, mTORC1
+S6K, mTORC1
+translation, EIF4F & S6K
+ESR1, (ER | FOXO3) & !Fulvestrant
+ESR12, ER & FOXO3 & !Fulvestrant
+FOXA1,  FOXO3
+ERtranscription, ER & (ESR1 | ESR12)
+ERtranscription2, KMT2D & FOXA1 & PBX1 & ER & ESR12
+MYC, ERtranscription
+MYC2, ERtranscription2
+cyclinD, MYC
+cyclinD2, MYC2
+BCL2, ERtranscription2 | BCL2T
+CDK46, !Palbociclib
+cycDCDK461, (cyclinD | cyclinD2) & CDK46
+cycDCDK462, (cyclinD2) & CDK46
+pRb, (cycDCDK462 | cycDCDK461) | cycECDK2
+pRb2, (cycDCDK461 & cycECDK2) | cycDCDK462
+pRb3, cycDCDK462 & cycECDK2
+E2F, pRb
+E2F2, pRb2 
+E2F3, pRb3 | (pRb2 & E2F3)
+proliferation, translation | E2F | E2F2 | E2F3
+proliferation2, translation | E2F2 | E2F3
+proliferation3, (translation & E2F2) | E2F3
+proliferation4, translation & E2F3
+apoptosis, (BIM & !(MCL1 & BCL2)) | (BIM & BAD) | (BAD & !(MCL1 & BCL2)) | apoptosis
+apoptosis2, (BIM & BAD & !(MCL1 & BCL2))  | apoptosis2
+apoptosis3, ((BIM & BAD & !(MCL1 | BCL2))) | apoptosis3
